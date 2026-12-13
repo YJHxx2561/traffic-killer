@@ -1,0 +1,117 @@
+/* 防息屏 / OLED 烧屏保护 & 新增界面样式 */
+
+/* OLED 亮度呼吸遮罩：开启后缓慢变化亮度，避免长时间显示完全静止的高亮画面 */
+#oledDim {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+body.oled-guard #oledDim {
+  animation: oledBreath 180s ease-in-out infinite;
+}
+
+@keyframes oledBreath {
+  0%,
+  100% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* 像素偏移：每隔一段时间把静态界面轻微移动几个像素，避免像素点长期固定 */
+body.oled-guard {
+  overflow-x: hidden;
+}
+
+body.oled-guard .nk-header,
+body.oled-guard .nk-content,
+body.oled-guard .nk-footer {
+  transform: translate3d(var(--oled-x, 0px), var(--oled-y, 0px), 0);
+  transition: transform 3s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+body.oled-guard.oled-reduced-motion #oledDim {
+  animation: none;
+  opacity: 0.06;
+}
+
+body.oled-guard.oled-reduced-motion .nk-header,
+body.oled-guard.oled-reduced-motion .nk-content,
+body.oled-guard.oled-reduced-motion .nk-footer {
+  transition: none;
+}
+
+/* 防息屏开关说明 */
+.wake-tip {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.62;
+}
+
+.wake-state {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  background: rgba(83, 111, 196, 0.1);
+  color: #536fc4;
+}
+
+.wake-state.is-warn {
+  background: rgba(249, 140, 69, 0.12);
+  color: #c96a24;
+}
+
+.wake-state.is-error {
+  background: rgba(220, 53, 69, 0.1);
+  color: #c82333;
+}
+
+/* 同类工具列表 */
+.same-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.same-tools li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.22);
+}
+
+.same-tools li:last-child {
+  border-bottom: 0;
+}
+
+.same-tools a {
+  color: #536fc4;
+  word-break: break-all;
+}
+
+.same-tools .tool-desc {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 575.98px) {
+  .same-tools li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}

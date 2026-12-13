@@ -1,0 +1,18 @@
+{
+  "name": "traffic-killer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "流量杀手 / 流量消耗器 - 支持 Cloudflare Workers、Cloudflare Pages、PWA、防息屏与 OLED 烧屏保护",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory dist",
+    "dev:worker": "wrangler dev",
+    "dev:pages": "wrangler pages dev dist",
+    "pages:create": "wrangler pages project create traffic-killer",
+    "deploy:worker": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy dist --project-name=traffic-killer"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

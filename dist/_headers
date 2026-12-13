@@ -1,0 +1,20 @@
+# Cloudflare Pages 与 Workers 静态资源缓存配置
+# Workers 部署时 worker/index.js 还会为 sw.js / manifest.json 追加 no-cache
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.json
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+/res/*
+  Cache-Control: public, max-age=3600
+
+/icons/*
+  Cache-Control: public, max-age=2592000
+
+/images/*
+  Cache-Control: public, max-age=2592000

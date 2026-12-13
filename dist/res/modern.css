@@ -1,0 +1,536 @@
+/* ============================================================
+   现代视觉主题：在 DashLite 基础上做整体美化
+   加载顺序：dashlite.css -> style.css -> layer.css -> features.css -> modern.css
+   ============================================================ */
+
+:root {
+  --tk-bg: #f3f5fb;
+  --tk-surface: #ffffff;
+  --tk-surface-2: #f7f9ff;
+  --tk-text: #17203a;
+  --tk-muted: #6b7896;
+  --tk-border: rgba(23, 32, 58, 0.08);
+  --tk-primary: #5b6ef5;
+  --tk-primary-2: #8b5cf6;
+  --tk-cyan: #22c7d6;
+  --tk-shadow: 0 18px 48px rgba(31, 45, 92, 0.1);
+  --tk-radius: 22px;
+}
+
+body.dark-mode {
+  --tk-bg: #0a0f1e;
+  --tk-surface: #121a2e;
+  --tk-surface-2: #182238;
+  --tk-text: #e8eeff;
+  --tk-muted: #93a2c4;
+  --tk-border: rgba(255, 255, 255, 0.08);
+  --tk-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 页面背景 ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(900px 520px at 8% -12%, rgba(91, 110, 245, 0.18), transparent 62%),
+    radial-gradient(800px 520px at 108% 6%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 50% 112%, rgba(34, 199, 214, 0.13), transparent 65%),
+    var(--tk-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--tk-text) !important;
+  font-family: "Inter", "SF Pro Display", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.dark-mode {
+  background:
+    radial-gradient(900px 520px at 8% -12%, rgba(91, 110, 245, 0.22), transparent 62%),
+    radial-gradient(800px 520px at 108% 6%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 50% 112%, rgba(34, 199, 214, 0.1), transparent 65%),
+    var(--tk-bg) !important;
+}
+
+/* ---------- 顶部导航 ---------- */
+.nk-header,
+.nk-header.is-light:not([class*=bg-]) {
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-bottom: 1px solid var(--tk-border) !important;
+  box-shadow: 0 10px 30px rgba(31, 45, 92, 0.06) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+body.dark-mode .nk-header,
+body.dark-mode .nk-header.is-light:not([class*=bg-]) {
+  background: rgba(10, 15, 30, 0.74) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.nk-header-wrap {
+  min-height: 64px;
+}
+
+.nk-header-brand {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.nk-header-brand .logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  color: var(--tk-text) !important;
+}
+
+.nk-header-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgba(91, 110, 245, 0.26);
+}
+
+@media (min-width: 992px) {
+  .nk-header-menu .nk-menu-link {
+    padding: 0.5rem 0.8rem !important;
+    border-radius: 10px;
+    color: var(--tk-muted);
+    font-weight: 600;
+  }
+
+  .nk-header-menu .nk-menu-link:hover,
+  .nk-header-menu .active > .nk-menu-link {
+    color: var(--tk-primary) !important;
+    background: rgba(91, 110, 245, 0.08);
+  }
+
+  .nk-header-menu .nk-menu-link .icon {
+    font-size: 1.05rem;
+  }
+}
+
+.dark-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--tk-border);
+  background: var(--tk-surface);
+  color: var(--tk-muted);
+  box-shadow: 0 6px 16px rgba(31, 45, 92, 0.06);
+  transition: color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-switch:hover {
+  color: var(--tk-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(91, 110, 245, 0.18);
+}
+
+.dark-switch .icon {
+  font-size: 1.15rem;
+}
+
+/* ---------- Hero ---------- */
+.tk-hero {
+  margin: 1.35rem 0 1.4rem;
+  padding: 0 0.2rem;
+}
+
+.tk-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(91, 110, 245, 0.1);
+  color: var(--tk-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tk-hero h1 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: clamp(1.8rem, 4vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--tk-text);
+}
+
+.tk-hero h1 span {
+  background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2) 55%, var(--tk-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tk-hero p {
+  margin: 0;
+  color: var(--tk-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.tk-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.tk-hero-tags span {
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--tk-border);
+  background: var(--tk-surface);
+  color: var(--tk-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(31, 45, 92, 0.04);
+}
+
+body.dark-mode .tk-hero-tags span {
+  box-shadow: none;
+}
+
+/* ---------- 卡片 ---------- */
+#app .card,
+#app .card-preview {
+  background: var(--tk-surface) !important;
+  border: 1px solid var(--tk-border) !important;
+  border-radius: var(--tk-radius) !important;
+  box-shadow: var(--tk-shadow) !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  #app .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 60px rgba(31, 45, 92, 0.14) !important;
+  }
+
+  body.dark-mode #app .card:hover {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+
+#app .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tk-primary), var(--tk-primary-2), var(--tk-cyan));
+  opacity: 0.92;
+}
+
+#app .card-inner {
+  padding: 1.5rem !important;
+}
+
+/* ---------- 标题 ---------- */
+.nya-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--tk-border);
+}
+
+.nya-title .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2));
+  color: #fff !important;
+  font-size: 1rem;
+  box-shadow: 0 8px 18px rgba(91, 110, 245, 0.26);
+}
+
+.nya-title .nk-menu-text {
+  color: var(--tk-text) !important;
+  font-size: 1rem;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 工具说明 ---------- */
+.accordion-inner .title {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.4rem 0;
+  color: var(--tk-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.accordion-inner .title .dot {
+  margin-top: 0.45rem;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.08);
+}
+
+/* ---------- 表单 ---------- */
+.form-label {
+  margin-bottom: 0.45rem;
+  color: var(--tk-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.form-control {
+  min-height: 46px;
+  border: 1px solid var(--tk-border) !important;
+  border-radius: 14px !important;
+  background: var(--tk-surface-2) !important;
+  color: var(--tk-text) !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: rgba(91, 110, 245, 0.5) !important;
+  background: var(--tk-surface) !important;
+  box-shadow: 0 0 0 4px rgba(91, 110, 245, 0.12) !important;
+}
+
+select.form-control {
+  padding-right: 2.4rem;
+}
+
+#link {
+  margin-top: 0.55rem;
+}
+
+.number-spinner-wrap .btn {
+  border-radius: 12px !important;
+}
+
+.number-spinner {
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 开关 ---------- */
+.custom-switch {
+  padding-left: 3.6rem;
+}
+
+.custom-switch .custom-control-label {
+  color: var(--tk-text);
+  font-weight: 600;
+}
+
+.custom-switch .custom-control-label::before {
+  top: 0.1rem;
+  left: -3.6rem;
+  width: 2.9rem;
+  height: 1.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: #dfe5f3;
+  box-shadow: inset 0 1px 2px rgba(20, 30, 60, 0.08);
+}
+
+.custom-switch .custom-control-label::after {
+  top: calc(0.1rem + 4px);
+  left: calc(-3.6rem + 4px);
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 30, 60, 0.22);
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+  background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2));
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::after {
+  transform: translateX(1.34rem);
+}
+
+body.dark-mode .custom-switch .custom-control-label::before {
+  background: #28344f;
+}
+
+/* ---------- 开始按钮 ---------- */
+#do {
+  border: 0 !important;
+  border-radius: 16px !important;
+  padding: 0.92rem 1rem !important;
+  background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2)) !important;
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 14px 30px rgba(91, 110, 245, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+#do:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(91, 110, 245, 0.42);
+}
+
+#do:disabled {
+  transform: none;
+  opacity: 0.65;
+}
+
+/* ---------- 流量统计 ---------- */
+.row.mt-4 {
+  row-gap: 0.8rem;
+}
+
+.stat {
+  padding: 1rem 1.1rem !important;
+  border: 1px solid var(--tk-border) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(91, 110, 245, 0.08), rgba(91, 110, 245, 0.015)) !important;
+}
+
+body.dark-mode .stat {
+  background: linear-gradient(180deg, rgba(91, 110, 245, 0.16), rgba(91, 110, 245, 0.04)) !important;
+}
+
+.stat-title {
+  opacity: 0.75 !important;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.55rem !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat svg {
+  opacity: 0.65;
+}
+
+/* ---------- 图表 ---------- */
+#dv {
+  border-radius: 14px;
+}
+
+.nk-ecwg8-legends .title {
+  color: var(--tk-muted);
+  font-size: 0.76rem;
+}
+
+/* ---------- 出口地址 ---------- */
+.accordion-inner .nk-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: var(--tk-surface-2);
+}
+
+.accordion-inner .nk-menu-item:last-child {
+  margin-bottom: 0;
+}
+
+#ipcn,
+#ipgb,
+#laycn,
+#laygb {
+  float: none !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+/* ---------- 同类工具 ---------- */
+.same-tools li {
+  padding: 0.65rem 0.25rem;
+}
+
+.same-tools a {
+  color: var(--tk-primary) !important;
+  font-weight: 600;
+}
+
+.same-tools a:hover {
+  color: var(--tk-primary-2) !important;
+}
+
+.same-tools .tool-desc {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(91, 110, 245, 0.08);
+  color: var(--tk-primary);
+  font-weight: 600;
+}
+
+/* ---------- 页脚 ---------- */
+.nk-footer {
+  background: transparent !important;
+}
+
+.nk-footer-copyright {
+  padding: 1.5rem 0;
+  color: var(--tk-muted);
+  font-size: 0.78rem;
+}
+
+.nk-footer-copyright a {
+  color: var(--tk-primary) !important;
+}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width: 575.98px) {
+  body {
+    background-attachment: scroll !important;
+  }
+
+  #app .card-inner {
+    padding: 1.15rem !important;
+  }
+
+  .tk-hero {
+    margin-top: 1rem;
+  }
+
+  .tk-hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .nya-title .icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #app .card,
+  #do,
+  .dark-switch {
+    transition: none;
+  }
+}

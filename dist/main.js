@@ -80,7 +80,7 @@ async function start() {
         return;
     }
     testurl = testurl.substring(0, 5).toLowerCase() + testurl.substring(5, testurl.length);
-    if (!checkURL(testurl)) {
+    if (!isValidUrl(testurl)) {
         alert("链接不合法")
         return;
     }
@@ -145,13 +145,11 @@ function botton_clicked() {
     }
 }
 
-function checkURL(URL) {
-    var str = URL;
-    var Expression = /http(s)?:\/\/([\w-]+\.)+[\w-]+(\/[\w- .\/?%&=]*)?/;
-    var objExp = new RegExp(Expression);
-    if (objExp.test(str) == true) {
-        return true;
-    } else {
+function isValidUrl(str) {
+    try {
+        var url = new URL(str);
+        return url.protocol === "https:" || url.protocol === "http:";
+    } catch (err) {
         return false;
     }
 }
@@ -211,7 +209,7 @@ function laycn() {
 function laygb() {
     if (visibl) {
         var start_ti = new Date().getTime();
-        fetch("	https://cp.cloudflare.com/", { method: "HEAD", cache: "no-store", mode: 'no-cors', referrerPolicy: 'no-referrer' })
+        fetch("https://cp.cloudflare.com/", { method: "HEAD", cache: "no-store", mode: 'no-cors', referrerPolicy: 'no-referrer' })
             .then(function() {
                 var lay = new Date().getTime() - start_ti;
                 now_global_ping = lay
@@ -341,6 +339,75 @@ option = {
 };
 
 option && myChart.setOption(option);
+
+// 跟随深色模式调整图表文字与坐标轴颜色
+function applyChartTheme() {
+    if (!myChart) return;
+    var dark = document.body.classList.contains('dark-mode');
+    var textColor = dark ? '#93a2c4' : '#6b7896';
+    var lineColor = dark ? 'rgba(255,255,255,.14)' : 'rgba(23,32,58,.12)';
+    myChart.setOption({
+        textStyle: {
+            color: textColor
+        },
+        legend: {
+            textStyle: {
+                color: textColor
+            }
+        },
+        toolbox: {
+            iconStyle: {
+                borderColor: textColor
+            }
+        },
+        xAxis: [{
+            nameTextStyle: {
+                color: textColor
+            },
+            axisLabel: {
+                color: textColor
+            },
+            axisLine: {
+                lineStyle: {
+                    color: lineColor
+                }
+            }
+        }],
+        yAxis: [{
+            nameTextStyle: {
+                color: textColor
+            },
+            axisLabel: {
+                color: textColor
+            },
+            axisLine: {
+                lineStyle: {
+                    color: lineColor
+                }
+            }
+        }, {
+            nameTextStyle: {
+                color: textColor
+            },
+            axisLabel: {
+                color: textColor
+            },
+            axisLine: {
+                lineStyle: {
+                    color: lineColor
+                }
+            }
+        }]
+    });
+}
+
+applyChartTheme();
+if (window.MutationObserver) {
+    new MutationObserver(applyChartTheme).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+}
 
 function dv() {
     if (visibl) {
