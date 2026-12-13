@@ -154,41 +154,36 @@ function isValidUrl(str) {
     }
 }
 
-var cnip = ''
-
-function ipcn() {
-    if (visibl) {
-        fetch('https://forge.speedtest.cn/api/location/info', { referrerPolicy: 'no-referrer' })
-            .then(response => response.json())
-            .then(data => {
-                var tag = document.getElementById("ipcn")
-                tag.innerText = data['ip'] + ' ' + data['province'] + ' ' + data['city'] + ' ' + data['distinct'] + ' ' + data['isp']
-                if (data['ip'] !== cnip) {
-                    tag.style.color = ''
-                    ckip(data['ip'], tag)
-                }
-                cnip = data['ip'];
-            });
-    }
-    setTimeout(ipcn, 5000)
+function fetchExitIP(id, url, fallback) {
+    var tag = document.getElementById(id);
+    if (!tag) return;
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 6000);
+    fetch(url, { cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal })
+        .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.text();
+        })
+        .then(function (text) {
+            var ip = (text || '').trim();
+            if (!ip || ip.length > 80) throw new Error('invalid ip');
+            tag.innerText = ip;
+            tag.classList.remove('ip-fail');
+            tag.classList.add('ip-ok');
+        })
+        .catch(function () {
+            tag.innerText = fallback;
+            tag.classList.remove('ip-ok');
+            tag.classList.add('ip-fail');
+        })
+        .finally(function () { clearTimeout(timer); });
 }
-var gbip = ""
 
-function ipgb() {
-    if (visibl) {
-        fetch('https://api-ipv4.ip.sb/geoip', { referrerPolicy: 'no-referrer' })
-            .then(response => response.json())
-            .then(data => {
-                var tag = document.getElementById("ipgb")
-                tag.innerText = data['ip'] + ' ' + CountryCode_Zh_cn[data['country_code']] + ' ' + data['isp']
-                if (data['ip'] !== gbip) {
-                    tag.style.color = ''
-                    ckip(data['ip'], tag)
-                }
-                gbip = data['ip'];
-            });
-    }
-    setTimeout(ipgb, refresh_lay)
+function loadExitIPs() {
+    fetchExitIP('ipcn_v4', 'https://v4.ipgg.cn', '不可用');
+    fetchExitIP('ipcn_v6', 'https://v6.ipgg.cn', '无 IPv6');
+    fetchExitIP('ipgb_v4', 'https://v4.wuxie.de', '不可用');
+    fetchExitIP('ipgb_v6', 'https://v6.wuxie.de', '无 IPv6');
 }
 
 
@@ -220,35 +215,10 @@ function laygb() {
     setTimeout(laygb, 1000)
 }
 
-function ckbl() {
-    if (visibl) {
-        const controller = new AbortController();
-        setTimeout(() => controller.abort(), 2000);
-        fetch("https://twitter.com/", { signal: controller.signal, method: "HEAD", cache: "no-store", mode: 'no-cors', referrerPolicy: 'no-referrer' })
-            .then(function() {
-                document.getElementById("laygb").style.color = "green";
-            })
-            .catch(error => document.getElementById("laygb").style.color = "red");
-    }
-    setTimeout(ckbl, 1000)
-}
-
-function ckip(ip, tag) {
-    if (checkIP) {
-        fetch('https://down.ljxnet.cn/?headers=%7B%22referer%22%3A%22https%3A%2F%2Fipinfo.io%2F%22%2C%22origin%22%3A%22https%3A%2F%2Fipinfo.io%2F%22%7D&url=https%3A%2F%2Fipinfo.io%2Fwidget%2Fdemo%2F' + ip)
-            .then(response => response.json())
-            .then(data => {
-                console.log(data.input, data.data.country, data.data.city, data.data.asn.name, data.data.company.type)
-                if (data.data.company.type === "isp") tag.style.color = "green"
-            });
-    }
-}
-
-ipcn()
-ipgb()
+loadExitIPs()
+window.addEventListener('online', loadExitIPs)
 laycn()
 laygb()
-ckbl()
 
 document.addEventListener("visibilitychange", function() {
     var string = document.visibilityState
@@ -259,6 +229,7 @@ document.addEventListener("visibilitychange", function() {
     if (string === 'visible') {
         visibl = true
         document.title = "流量杀手"
+        loadExitIPs()
     }
 });
 

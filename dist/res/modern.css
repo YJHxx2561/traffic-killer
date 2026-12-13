@@ -13,6 +13,7 @@
   --tk-primary: #5b6ef5;
   --tk-primary-2: #8b5cf6;
   --tk-cyan: #22c7d6;
+  --tk-success: #17b890;
   --tk-shadow: 0 18px 48px rgba(31, 45, 92, 0.1);
   --tk-radius: 22px;
 }
@@ -121,12 +122,31 @@ body.dark-mode .nk-header.is-light:not([class*=bg-]) {
   justify-content: center;
   width: 42px;
   height: 42px;
+  padding: 0 !important;
   border-radius: 50%;
   border: 1px solid var(--tk-border);
   background: var(--tk-surface);
   color: var(--tk-muted);
+  line-height: 1;
+  overflow: hidden;
   box-shadow: 0 6px 16px rgba(31, 45, 92, 0.06);
   transition: color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-switch .nk-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.dark-switch .icon {
+  display: block;
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .dark-switch:hover {
@@ -244,28 +264,34 @@ body.dark-mode .tk-hero-tags span {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding-bottom: 0.85rem;
-  margin-bottom: 0.85rem;
+  padding: 0 0 0.85rem !important;
+  margin: 0 0 0.9rem !important;
   border-bottom: 1px solid var(--tk-border);
+  line-height: 1.2;
 }
 
 .nya-title .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 34px;
   width: 34px;
   height: 34px;
   border-radius: 11px;
   background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2));
   color: #fff !important;
   font-size: 1rem;
+  line-height: 1;
   box-shadow: 0 8px 18px rgba(91, 110, 245, 0.26);
 }
 
 .nya-title .nk-menu-text {
+  display: inline-flex;
+  align-items: center;
   color: var(--tk-text) !important;
   font-size: 1rem;
   font-weight: 800 !important;
+  line-height: 1.25;
   letter-spacing: 0.01em;
 }
 
@@ -481,6 +507,66 @@ body.dark-mode .stat {
   background: rgba(91, 110, 245, 0.08);
   color: var(--tk-primary);
   font-weight: 600;
+}
+
+/* ---------- 出口 IP ---------- */
+.ip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.ip-grid.ip-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  background: var(--tk-surface-2);
+}
+
+.ip-label {
+  flex: 0 0 auto;
+  color: var(--tk-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ip-value {
+  min-width: 0;
+  color: var(--tk-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+
+.ip-value.ip-ok {
+  color: var(--tk-success);
+}
+
+.ip-value.ip-fail {
+  color: var(--tk-muted);
+  font-weight: 500;
+}
+
+.ip-divider {
+  height: 1px;
+  margin: 0.85rem 0;
+  background: var(--tk-border);
+}
+
+@media (max-width: 575.98px) {
+  .ip-grid.ip-grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- 页脚 ---------- */

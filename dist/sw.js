@@ -3,7 +3,7 @@
  * 因此不会影响流量消耗、CORS 校验或测速结果。
  * 发布新版本时请修改 CACHE_VERSION 以刷新缓存。
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `traffic-killer-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   './js/layer.js',
   './js/nioapp.min.js',
   './js/script.js',
+  './js/theme.js',
   './js/common.js',
   './js/echarts.min.js',
   './js/keep-awake.js',

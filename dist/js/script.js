@@ -585,12 +585,12 @@
 
     toggle.on('click', function (e) {
       e.preventDefault();
-      $(this).toggleClass('active');
-      $body.toggleClass('dark-mode');
-      if($(this).hasClass('active')) {
-        document.cookie='darkmode=1';
-      }else{
-        document.cookie='darkmode=0';
+      var next = $body.hasClass('dark-mode') ? 'light' : 'dark';
+      if (window.tkTheme) {
+        window.tkTheme.set(next);
+      } else {
+        $(this).toggleClass('active');
+        $body.toggleClass('dark-mode');
       }
     });
   }; // Knob @v1.0

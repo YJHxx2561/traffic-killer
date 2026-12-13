@@ -14,7 +14,9 @@
 - 防息屏开关：使用 Screen Wake Lock 保持屏幕常亮。
 - OLED 烧屏保护：开启防息屏后，界面每 30 秒做 2–7px 像素偏移，并叠加 180 秒周期的缓慢亮度呼吸，减少静态像素长期固定。
 - 已完整解析并验证闲云博客 (lolicp) 页面公开的测速资源：新增 145 个可用地址，按“国内 / 国外”两个下拉框及厂商分组，共 186 个选项。
-- 全新现代视觉主题：渐变背景、玻璃拟态导航、圆角卡片、渐变按钮与 Hero 区域，支持深色模式。
+- 全新现代视觉主题：渐变背景、玻璃拟态导航、圆角卡片、渐变按钮与 Hero 区域。
+- 显示主题默认跟随系统，可在测试设置中切换为浅色 / 深色，右上角日/月按钮也可快速切换并保持同步。
+- 出口地址改为显示国内 / 国外 IPv4 与 IPv6，共四项出口 IP，并保留百度与 Cloudflare 连通性。
 - 修复原版地址校验对 `@`、`~` 等合法 URL 字符的误判。
 
 ## 目录结构
@@ -170,15 +172,18 @@ Worker 负责返回静态资源，并为 Service Worker 与 Manifest 追加 `no-
 - Vultr、Linode、X (Twitter)、香港快运等地址同样未返回 CORS 头，已排除。
 - 这些地址来自第三方公开列表，可能随时间失效；如某个地址不可用，切换到同组的其他地址即可。
 - 如需添加自定义地址，可先用浏览器开发者工具确认响应头包含 `Access-Control-Allow-Origin`。
-- `https://lolicp.com/api/wasted_traffic_plus/` 本身是 HTML 页面，不开放跨域读取，因此保留在“同类工具”入口中，而不是作为测速地址。
+- `https://lolicp.com/api/wasted_traffic_plus/` 本身是 HTML 页面，不开放跨域读取，因此未嵌入页面，只使用其公开的静态资源。
 
-## 同类工具
+## 出口 IP
 
-- [闲云博客 · 流量消耗器](https://lolicp.com/api/wasted_traffic_plus/)
-- [流量消耗器（Cloudflare Pages）](https://flows.pages.dev/)
-- [流量消耗器（Wuxie）](https://use.wuxie.de/)
-- [流量消失器（flow-consumer）](https://shidahuilang.github.io/flow-consumer/old-index.html)
-- [uu6/llxhq 原版](https://github.com/uu6/llxhq)
+出口地址卡片参考 `https://use.wuxie.de/` 的实现，分别请求以下纯文本接口：
+
+- 国内 IPv4：`https://v4.ipgg.cn`
+- 国内 IPv6：`https://v6.ipgg.cn`
+- 国外 IPv4：`https://v4.wuxie.de`
+- 国外 IPv6：`https://v6.wuxie.de`
+
+当前网络没有 IPv6 时，对应项会显示“无 IPv6”；接口不可用时显示“不可用”。页面重新回到前台时会自动刷新。
 
 ## 免责声明
 

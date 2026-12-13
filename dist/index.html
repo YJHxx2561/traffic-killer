@@ -23,6 +23,15 @@
 </head>
 
 <body class="nk-body npc-invest bg-lighter no-touch nk-nio-theme" style="cursor:pointer">
+    <script>
+        (function () {
+            var mode = 'system';
+            try { mode = localStorage.getItem('tk-theme') || 'system'; } catch (e) {}
+            var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (dark) document.body.classList.add('dark-mode');
+            document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        })();
+    </script>
     <!-- wrap @s -->
     <div class="nk-wrap ">
         <!-- main header @s -->
@@ -434,6 +443,19 @@
                                     <div id="wakeState" class="wake-state">未开启</div>
                                 </div>
                             </div>
+                            <div class="form-group" id="theme">
+                                <div class="preview-block">
+                                    <div class="form-label">显示主题</div>
+                                    <div class="form-control-wrap">
+                                        <select id="themeMode" class="form-control">
+                                            <option value="system">跟随系统</option>
+                                            <option value="light">浅色</option>
+                                            <option value="dark">深色</option>
+                                        </select>
+                                    </div>
+                                    <div class="wake-tip">默认跟随系统外观，也可以在这里固定为浅色或深色。</div>
+                                </div>
+                            </div>
                             <button onclick="botton_clicked();" type="button" id="do" class="btn btn-dim btn-outline-secondary btn-block card-link">
                 开始
               </button>
@@ -482,45 +504,17 @@
                     <div class="card card-preview">
                         <div class="card-inner">
                             <div class="nya-title nk-ibx-action-item progress-rating"><em class="icon ni ni-location"></em><span class="nk-menu-text font-weight-bold">出口地址</span></div>
-                            <div class="accordion-inner">
-                                <li class="nk-menu-item ">
-                                    <a class="text-waring" style="pointer-events:none;" id="ipcn">Loading...</a>
-                                    <a class="text-waring" style="pointer-events:none;float: right;" id="laycn">-ms</a>
-                                </li>
-                                <li class="nk-menu-item ">
-                                    <a style="pointer-events:none;" id="ipgb">Loading...</a>
-                                    <a style="pointer-events:none;float: right;" id="laygb">-ms</a>
-                                </li>
+                            <div class="ip-grid">
+                                <div class="ip-row"><span class="ip-label">国内 IPv4</span><span class="ip-value" id="ipcn_v4">Loading...</span></div>
+                                <div class="ip-row"><span class="ip-label">国内 IPv6</span><span class="ip-value" id="ipcn_v6">Loading...</span></div>
+                                <div class="ip-row"><span class="ip-label">国外 IPv4</span><span class="ip-value" id="ipgb_v4">Loading...</span></div>
+                                <div class="ip-row"><span class="ip-label">国外 IPv6</span><span class="ip-value" id="ipgb_v6">Loading...</span></div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="card card-preview">
-                        <div class="card-inner">
-                            <div class="nya-title nk-ibx-action-item progress-rating"><em class="icon ni ni-share"></em><span class="nk-menu-text font-weight-bold">同类工具</span></div>
-                            <ul class="same-tools">
-                                <li>
-                                    <a href="https://lolicp.com/api/wasted_traffic_plus/" target="_blank" rel="noopener noreferrer">闲云博客 · 流量消耗器</a>
-                                    <span class="tool-desc">用户推荐</span>
-                                </li>
-                                <li>
-                                    <a href="https://flows.pages.dev/" target="_blank" rel="noopener noreferrer">流量消耗器（Cloudflare Pages）</a>
-                                    <span class="tool-desc">同类站点</span>
-                                </li>
-                                <li>
-                                    <a href="https://use.wuxie.de/" target="_blank" rel="noopener noreferrer">流量消耗器（Wuxie）</a>
-                                    <span class="tool-desc">同类站点</span>
-                                </li>
-                                <li>
-                                    <a href="https://shidahuilang.github.io/flow-consumer/old-index.html" target="_blank" rel="noopener noreferrer">流量消失器（flow-consumer）</a>
-                                    <span class="tool-desc">同类站点</span>
-                                </li>
-                                <li>
-                                    <a href="https://github.com/uu6/llxhq" target="_blank" rel="noopener noreferrer">uu6/llxhq 原版</a>
-                                    <span class="tool-desc">上游项目</span>
-                                </li>
-                            </ul>
-                            <div class="wake-tip">闲云博客页面本身没有开放跨域读取，直接当测速地址会被浏览器拦截；测试地址中已新增“闲云博客 (lolicp) 推荐资源”分组，选用该站公开的、允许跨域的静态大文件。</div>
+                            <div class="ip-divider"></div>
+                            <div class="ip-grid ip-grid-2">
+                                <div class="ip-row"><span class="ip-label">百度连通性</span><span class="ip-value" id="laycn">-ms</span></div>
+                                <div class="ip-row"><span class="ip-label">Cloudflare 连通性</span><span class="ip-value" id="laygb">-ms</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -530,7 +524,7 @@
         <div class="nk-footer nk-footer-fluid bg-lighter">
             <div class="container-xl">
                 <div class="nk-footer-wrap">
-                    <div class="nk-footer-copyright"> © 2023 <a href="https://blog.siriling.com:81">Siriling </a></div>
+                    <div class="nk-footer-copyright">Copyright © 2026 YJH. All rights reserved. | Powered by <a href="https://yjhup.com" target="_blank" rel="noopener noreferrer">YJH</a></div>
                 </div>
             </div>
         </div>
@@ -656,6 +650,7 @@
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/layer.js"></script>
     <script src="js/nioapp.min.js"></script>
+    <script src="js/theme.js"></script>
     <script src="js/script.js"></script>
     <script src="js/common.js"></script>
     <script>
